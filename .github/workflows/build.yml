@@ -1,0 +1,18 @@
+name: Build PDFDesk.exe
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pymupdf pillow numpy PySide6 pyinstaller
+      - run: pyinstaller --noconfirm --onefile --windowed --name PDFDesk pdfdesk.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PDFDesk
+          path: dist/PDFDesk.exe
